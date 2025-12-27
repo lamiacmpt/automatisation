@@ -1,0 +1,81 @@
+--boundaryABC
+Content-Type: application/json; charset=UTF-8
+
+{"name":"AcceptanceCriteria - 2025-12-21T20-37.feature","mimeType":"text/plain"}
+--boundaryABC
+Content-Type: text/plain
+
+Voici les critères d'acceptation générés en format Gherkin (.feature) :
+
+**Administrateur**
+
+Feature: Gestion de l'application
+
+  Scenario: Accès complet à l'application
+    Given que je suis connecté en tant qu'administrateur
+    When j'accède à l'interface de gestion de l'application
+    Then je peux consulter et modifier les paramètres généraux de l'application
+
+  Scenario: Création/modification/suppression des clients
+    Given que je suis connecté en tant qu'administrateur
+    When je crée un nouveau client dans la base de données
+    Then le client est créé avec succès et apparait dans la liste des clients
+
+  Scenario: Configuration des paramètres généraux de l'application
+    Given que je suis connecté en tant qu'administrateur
+    When je configure les paramètres généraux de l'application pour définir les règles de gestion des factures
+    Then les paramètres sont configurés avec succès et appliqués à tous les utilisateurs
+
+  Scenario: Création/modification/suppression des utilisateurs
+    Given que je suis connecté en tant qu'administrateur
+    When je crée un nouveau utilisateur dans la base de données
+    Then l'utilisateur est créé avec succès et apparait dans la liste des utilisateurs
+
+**Comptable**
+
+Feature: Gestion des factures électroniques
+
+  Scenario: Création d'une facture électronique
+    Given que je suis connecté en tant que comptable
+    When j'entre les informations relatives à la facture, notamment le numéro automatique (FA-2024-0001)
+    Then la facture est créée avec succès et apparait dans la liste des factures
+
+  Scenario: Ajout de lignes produits/services sur une facture
+    Given que je suis connecté en tant que comptable
+    When j'ajoute des lignes produits/services à une facture existante
+    Then les lignes sont ajoutées avec succès et reflètent précisément la charge de travail réalisée
+
+  Scenario: Calcul automatique de la TVA
+    Given que je suis connecté en tant que comptable
+    When je crée une facture avec des informations relatives aux produits/services
+    Then la TVA est calculée automatiquement avec succès (20% par défaut)
+
+  Scenario: Suivi des paiements clients
+    Given que je suis connecté en tant que comptable
+    When un client effectue un paiement
+    Then l'information relative au paiement est enregistrée avec succès et apparait dans la liste des paiements
+
+**Commercial**
+
+Feature: Consultation d'informations relatives aux clients
+
+  Scenario: Consultation des informations relatives aux clients
+    Given que je suis connecté en tant que commercial
+    When j'accède à l'interface de consultation des informations relatives aux clients (factures, paiements, etc.)
+    Then les informations sont affichées avec succès et m'aident à améliorer la communication avec nos partenaires commerciaux
+
+  Scenario: Consultation des statistiques de chiffre d'affaires mensuel
+    Given que je suis connecté en tant que commercial
+    When j'accède à l'interface de consultation des statistiques de chiffre d'affaires mensuel
+    Then les statistiques sont affichées avec succès et m'aident à identifier les tendances et ajuster nos stratégies commerciales
+
+  Scenario: Consultation du top 5 clients par montant d'affaires
+    Given que je suis connecté en tant que commercial
+    When j'accède à l'interface de consultation du top 5 clients par montant d'affaires
+    Then le classement est affiché avec succès et m'aide à cibler les opportunités de croissance
+
+  Scenario: Consultation des informations sur les factures impayées
+    Given que je suis connecté en tant que commercial
+    When j'accède à l'interface de consultation des informations relatives aux factures impayées
+    Then les informations sont affichées avec succès et m'aident à prendre connaissance des problèmes financiers potentiels et intervenir en temps réel si nécessaire.
+--boundaryABC--

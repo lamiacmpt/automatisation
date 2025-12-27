@@ -1,0 +1,101 @@
+--boundaryWIRE
+Content-Type: application/json; charset=UTF-8
+
+{"name":"Wireframes - 2025-12-22T21-33.md","mimeType":"text/plain"}
+--boundaryWIRE
+Content-Type: text/plain
+
+Voici les wireframes détaillés pour chaque écran :
+
+**1. Écran de Connexion (Login)**
+
+* Nom : Écran de connexion
+* Objectif : permettre à l'utilisateur de se connecter à l'application en saisissant ses informations d'identification
+* Éléments :
+ + Header avec le logo de l'application et un lien vers la page de création de compte
+ + Formulaire pour saisir les informations d'identification (nom d'utilisateur, mot de passe)
+ + Bouton "Se connecter"
+ + Zone de notification pour afficher les messages d'erreur ou de succès
+* Interactions :
+ + Lorsqu'un utilisateur saisit ses informations d'identification et clique sur le bouton "Se connecter", l'application vérifie la validité des informations et redirige vers l'écran de dashboard si elles sont correctes.
+
+**2. Écran du Tableau de Bord (Dashboard)**
+
+* Nom : Tableau de bord
+* Objectif : fournir un aperçu général des activités en cours dans l'application
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation (clients, factures, paiements, stats)
+ + Carte pour afficher les informations clés (nombre de clients, nombre de factures impayées, etc.)
+ + Ligne de temps pour afficher les événements récents (création de nouveaux clients, envoi de nouvelles factures, etc.)
+ + Boutons pour accéder aux différentes fonctionnalités
+* Interactions :
+ + Lorsqu'un utilisateur clique sur un bouton, l'application redirige vers l'écran approprié.
+ + Lorsqu'une carte ou une ligne de temps est cliquée, l'application affiche plus d'informations détaillées.
+
+**3. Écran des Clients (Clients)**
+
+* Nom : Liste des clients
+* Objectif : permettre à l'utilisateur de gérer la liste des clients de l'entreprise
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation
+ + Tableau pour afficher la liste des clients (nom, adresse, téléphone, email, etc.)
+ + Formulaires pour ajouter ou modifier des informations sur un client
+ + Boutons pour supprimer ou exporter la liste des clients
+* Interactions :
+ + Lorsqu'un utilisateur clique sur une ligne du tableau, l'application affiche les détails de ce client.
+ + Lorsqu'un formulaire est soumis, l'application met à jour la liste des clients.
+
+**4. Écran des Factures (Factures)**
+
+* Nom : Liste des factures
+* Objectif : permettre à l'utilisateur de gérer la liste des factures émises par l'entreprise
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation
+ + Tableau pour afficher la liste des factures (date, montant, client, statut, etc.)
+ + Formulaires pour ajouter ou modifier des informations sur une facture
+ + Boutons pour supprimer ou exporter la liste des factures
+* Interactions :
+ + Lorsqu'un utilisateur clique sur une ligne du tableau, l'application affiche les détails de cette facture.
+ + Lorsqu'un formulaire est soumis, l'application met à jour la liste des factures.
+
+**5. Écran des Paiements (Paiements)**
+
+* Nom : Liste des paiements
+* Objectif : permettre à l'utilisateur de gérer la liste des paiements effectués par les clients
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation
+ + Tableau pour afficher la liste des paiements (date, montant, client, statut, etc.)
+ + Formulaires pour ajouter ou modifier des informations sur un paiement
+ + Boutons pour supprimer ou exporter la liste des paiements
+* Interactions :
+ + Lorsqu'un utilisateur clique sur une ligne du tableau, l'application affiche les détails de ce paiement.
+ + Lorsqu'un formulaire est soumis, l'application met à jour la liste des paiements.
+
+**6. Écran des Statistiques (Stats)**
+
+* Nom : Liste des statistiques
+* Objectif : fournir une vue d'ensemble sur les performances financières de l'entreprise
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation
+ + Carte pour afficher la liste des chiffres clés (CA, TVA, etc.)
+ + Tableau pour afficher la liste des statistiques détaillées (client, facture, paiement, etc.)
+ + Formulaires pour ajuster les paramètres de filtrage et de tri
+* Interactions :
+ + Lorsqu'un utilisateur clique sur une ligne du tableau, l'application affiche plus d'informations détaillées.
+ + Lorsqu'un formulaire est soumis, l'application met à jour la liste des statistiques.
+
+**7. Écran Admin (Admin)**
+
+* Nom : Liste des utilisateurs
+* Objectif : permettre à l'utilisateur administrateur de gérer les informations des autres utilisateurs
+* Éléments :
+ + Header avec le logo de l'application et les menus de navigation
+ + Tableau pour afficher la liste des utilisateurs (nom, adresse email, rôle, etc.)
+ + Formulaires pour ajouter ou modifier des informations sur un utilisateur
+ + Boutons pour supprimer ou exporter la liste des utilisateurs
+* Interactions :
+ + Lorsqu'un utilisateur clique sur une ligne du tableau, l'application affiche les détails de ce utilisateur.
+ + Lorsqu'un formulaire est soumis, l'application met à jour la liste des utilisateurs.
+
+Note : Ces wireframes détaillés sont basées sur les User Stories fournies et peuvent être adaptés ou complétés selon les besoins spécifiques de l'équipe de développement.
+--boundaryWIRE--

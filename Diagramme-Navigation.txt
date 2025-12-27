@@ -1,0 +1,43 @@
+--boundaryNAV
+Content-Type: application/json; charset=UTF-8
+
+{"name":"Navigation - 2025-12-23T00-18.md","mimeType":"text/plain"}
+--boundaryNAV
+Content-Type: text/plain
+
+# Diagramme de Navigation - Application Factures
+
+```mermaid
+graph TD
+
+    Login[Login] --> Dashboard[Dashboard]
+    Login-->|Créer un compte| GestionUtilisateurs[Gestion Utilisateurs (Admin)]
+
+    Dashboard -->|Accueil| ListeClients[Liste Clients]
+    Dashboard -->|Accueil| ListeFactures[Liste Factures]
+
+    ListeClients -->|Voir détails| FormClient[Formulaire Client (Modifier/ Créer)]
+    ListeFactures -->|Voir détails| DetailFacture[Détail Facture]
+
+    DetailFacture -->|Payer| ListePaiements[Liste Paiements]
+    DetailFacture -->|Statistiques| Statistiques[Statistiques]
+
+    GestionUtilisateurs -->|Gérer utilisateurs| Statistiques
+
+    FormClient -->|Enregistrer| ListeClients
+    FormClient -->|Annuler| Dashboard
+
+    FormFacture -->|Enregistrer| ListeFactures
+    FormFacture -->|Annuler| Dashboard
+
+    DetailFacture -->|Payer| ListePaiements
+```
+
+## Description
+
+Voici le diagramme de navigation en format Mermaid pour l'application de gestion de factures :
+
+
+
+Ce diagramme montre le flux de navigation principal et les liens entre les écrans. Les flèches avec des labels indiquent les actions possibles (Créer, Modifier, Voir, Retour).
+--boundaryNAV--

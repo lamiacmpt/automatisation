@@ -1,0 +1,102 @@
+--boundary123
+Content-Type: application/json; charset=UTF-8
+
+{"name":"SFD - 2025-12-20T19-47.txt","mimeType":"text/plain"}
+--boundary123
+Content-Type: text/plain
+
+**SFD - Application Factures Électroniques**
+
+**1. PRÉSENTATION GÉNÉRALE**
+
+### Contexte
+
+L'entreprise "Consulting Pro" souhaite digitaliser sa gestion de factures pour améliorer l'efficacité, la sécurité et la visibilité des processus en matière de facturation.
+
+### Objectifs
+
+- Créer des factures électroniques
+- Calculer automatiquement la TVA
+- Suivre les paiements clients
+- Exporter en PDF
+- Générer des statistiques
+
+### Enjeux
+
+La digitalisation de la gestion des factures permettra d'atteindre les objectifs suivants :
+
+* Améliorer la précision et l'efficacité dans la gestion des factures
+* Réduire le risque d'erreurs dues à la mainmise sur les documents papier
+* Augmenter la visibilité et la transparence dans les processus de facturation
+* Contribuer à une meilleure satisfaction client
+
+**2. ACTEURS**
+
+### Liste des Acteurs
+
+- **Administrateur** : gestion utilisateur, accès complet aux fonctionnalités
+- **Comptable** : création de factures, suivi des paiements
+- **Commercial** : consultation des factures clients
+
+### Rôles et Permissions
+
+- **Administrateur** :
+  - Créer/modifier/supprimer utilisateurs
+  - Gérer les permissions d'accès pour chaque utilisateur
+  - Accéder à toutes les fonctionnalités de l'application
+- **Comptable** :
+  - Créer des factures
+  - Ajouter des lignes produits/services
+  - Calcul automatique HT, TVA 20%, TTC
+  - Suivre les paiements clients
+  - Gérer les statuts (Brouillon, Envoyée, Payée)
+- **Commercial** :
+  - Consulter les factures clients
+  - Accéder à l'historique des paiements
+
+### Permissions
+
+Les permissions seront gérées en fonction du rôle de chaque utilisateur.
+
+- L'administrateur aura accès complet aux données et fonctions.
+- Le comptable pourra créer, modifier et supprimer des factures ainsi que suivre les paiements.
+- Le commercial ne pourra qu'accéder à la consultation des factures clients.
+
+**3. PÉRIMÈTRE FONCTIONNEL**
+
+### Fonctionnalités Incluses
+
+- Gestion Clients : Ajouter/modifier/supprimer client, Informations (nom, SIRET, adresse, email)
+- Gestion Factures :
+  - Créer facture avec numéro automatique
+  - Ajouter lignes produits/services
+  - Calcul auto : HT, TVA 20%, TTC
+  - Statuts : Brouillon, Envoyée, Payée
+  - Export PDF
+- Suivi Paiements : Enregistrer paiement (date, montant, mode), Alertes factures impayées, Relances automatiques J+30
+- Statistiques :
+  - CA mensuel
+  - Top 5 clients
+  - Factures impayées
+
+### Fonctionnalités Excluses
+
+- Gestion des stocks
+- Multi-devises
+- Application mobile
+
+**4. RÈGLES DE GESTION**
+
+### Règles Métier
+
+- **Numérotation chronologique obligatoire** : les factures seront numérotées de manière automatique et chronologique.
+- **TVA 20% par défaut** : la TVA sera calculée à 20% par défaut pour toutes les factures, sauf indication contraire.
+- **Mentions légales** : Les mentions légales (SIRET, TVA, pénalités retard) doivent être présentes sur chaque facture.
+- **Conservation 10 ans** : Les factures seront conservées pendant une période de 10 ans après leur création.
+
+### Contraintes
+
+- Aucune suppression de facture validée n'est autorisée pour garantir la traceabilité et l'intégrité des données.
+
+Ce document décrit les spécifications fonctionnelles détaillées (SFD) pour l'application de gestion des factures électroniques. Il définit les objectifs, les acteurs, le périmètre fonctionnel, ainsi que les règles métier et les contraintes nécessaires à son bon fonctionnement.
+--boundary123--

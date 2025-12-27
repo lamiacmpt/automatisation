@@ -1,0 +1,59 @@
+--boundary456
+Content-Type: application/json; charset=UTF-8
+
+{"name":"UseCase - 2025-12-20T21-23.md","mimeType":"text/plain"}
+--boundary456
+Content-Type: text/plain
+
+**Diagramme des Cas d'Utilisation en format Mermaid :**
+
+```mermaid
+graph TD
+    A[Administrateur] --> B{Créer/modifier/supprimer utilisateurs}
+    C[Comptable] --> D{Créer des factures}
+    E[Commercial] --> F{Consulter les factures clients}
+
+    B --> G{Gérer les permissions d'accès pour chaque utilisateur}
+    D --> H{Calcul automatique HT, TVA 20%, TTC}
+    F --> I{Accéder à l'historique des paiements}
+
+    C[Comptable] --> J{Suivre les paiements clients}
+    E[Commercial] --> K{Accéder à la consultation des factures clients}
+
+    note right of A: Gestion des utilisateurs
+    note right of C: Création de factures et suivi des paiements
+    note right of E: Consultation des factures clients
+```
+
+**Description textuelle des Cas d'Utilisation :**
+
+1. **Créer/modifier/supprimer utilisateurs (Administrateur)**
+
+   L'administrateur est responsable de la gestion des utilisateurs, y compris la création, modification et suppression de comptes.
+
+2. **Créer des factures (Comptable)**
+
+   Le comptable a le rôle principal pour créer des factures, qui implique d’ajouter des lignes produits/services et effectuer le calcul automatique du HT, TVA 20% et TTC.
+
+3. **Consulter les factures clients (Commercial)**
+
+   Le commercial peut accéder à la consultation des factures clients pour y trouver l'historique des paiements.
+
+4. **Gérer les permissions d'accès pour chaque utilisateur (Administrateur)**
+
+   L'administrateur doit gérer les permissions d'accès pour chaque utilisateur en fonction de leur rôle, garantissant ainsi une sécurité appropriée pour l’application.
+
+5. **Calcul automatique HT, TVA 20%, TTC (Comptable)**
+
+   Le comptable est responsable du calcul automatique des taux de TVA et autres taxes pertinentes pour les factures émises.
+
+6. **Suivre les paiements clients (Comptable)**
+
+   Le rôle du comptable inclut également le suivi des paiements effectués par les clients, une fonction essentielle à la gestion efficace des relations commerciales.
+
+7. **Accéder à l'historique des paiements (Commercial)**
+
+   Grâce à ses droits d'accès limités, le commercial peut consulter les informations pertinentes concernant les paiements effectués par chaque client, sans avoir accès à l’ensemble du système.
+
+Ces cas d’utilisation couvrent la création de factures électroniques, la gestion des utilisateurs et des permissions d’accès, ainsi que les interactions avec les clients et le suivi des paiements. Chaque rôle a été spécifié pour permettre une utilisation efficace de l’application tout en garantissant sa sécurité.
+--boundary456--

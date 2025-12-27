@@ -1,0 +1,37 @@
+--boundary789
+Content-Type: application/json; charset=UTF-8
+
+{"name":"UserStories - 2025-12-20T22-44.md","mimeType":"text/plain"}
+--boundary789
+Content-Type: text/plain
+
+Voici les User Stories générées à partir du document SFD :
+
+**Administrateur**
+
+1. **En tant que** Administrateur, **je veux** créer des comptes pour les utilisateurs, **afin de** gérer l'accès et la sécurité de l'application.
+2. **En tant que** Administrateur, **je veux** gérer les rôles et permissions des utilisateurs, **afin de** assurer le contrôle de l'accès à l'application.
+3. **En tant que** Administrateur, **je veux** surveiller les activités des utilisateurs, **afin de** détecter les erreurs ou les fraudes potentielles.
+
+**Comptable**
+
+1. **En tant que** Comptable, **je veux** créer des factures avec numéro automatique, **afin de** faciliter la gestion des documents.
+2. **En tant que** Comptable, **je veux** ajouter des lignes produits/services à une facture, **afin de** assurer la précision de la facturation.
+3. **En tant que** Comptable, **je veux** calculer automatiquement la TVA et les montants TTC, **afin de** simplifier le calcul financier.
+4. **En tant que** Comptable, **je veux** suivre les paiements des clients, **afin de** détecter les retards ou les impayés potentiels.
+5. **En tant que** Comptable, **je veux** exporter les factures en PDF, **afin de** faciliter la communication avec les clients.
+6. **En tant que** Comptable, **je veux** générer des alertes pour les factures impayées, **afin de** favoriser le suivi des paiements.
+
+**Commercial**
+
+1. **En tant que** Commercial, **je veux** consulter les factures clients, **afin de** faciliter la gestion des relations avec les clients.
+2. **En tant que** Commercial, **je veux** accéder aux informations clients (nom, SIRET, adresse, email), **afin de** prendre des décisions éclairées.
+
+**Fonctionnalités statistiques**
+
+1. **En tant que** Utilisateur, **je veux** consulter les statistiques de chiffre d'affaire mensuel, **afin de** évaluer la performance financière de l'entreprise.
+2. **En tant que** Utilisateur, **je veux** accéder aux top 5 clients, **afin de** identifier les partenaires clés.
+3. **En tant que** Utilisateur, **je veux** consulter les factures impayées, **afin de** prendre des mesures pour résoudre les problèmes de paiement.
+
+J'espère que cela correspond à ce que vous attendez ! N'hésitez pas à me faire savoir si vous avez besoin d'autres ajustements.
+--boundary789--

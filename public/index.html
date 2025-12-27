@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:;">
+    <title>Consulting Pro - Gestion de Factures</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📄</text></svg>">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen active">
+            <div class="login-container">
+                <div class="header">
+                    <h1>Consulting Pro</h1>
+                    <p>Gestion de Factures Électroniques</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Mot de passe</label>
+                        <input type="password" id="password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Se connecter</button>
+                    <div id="login-error" class="error-message"></div>
+                    <p style="margin-top: 15px; text-align: center;">
+                        <a href="#" id="create-account-link" style="color: #007bff; text-decoration: none;">Créer un compte</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div id="dashboard-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users" id="users-nav-link" style="display: none;">Utilisateurs</a>
+                    <a href="#" data-screen="audit" id="audit-nav-link" style="display: none;">Audit</a>
+                    <a href="#" data-screen="settings" id="settings-nav-link" style="display: none;">Paramètres</a>
+                    <span id="user-info" class="user-info"></span>
+                    <a href="#" id="logout-btn">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h1>Tableau de Bord</h1>
+                <div class="dashboard-cards">
+                    <div class="card">
+                        <h3>Clients</h3>
+                        <p id="clients-count">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>Factures Impayées</h3>
+                        <p id="unpaid-count">-</p>
+                    </div>
+                    <div class="card">
+                        <h3>CA Mensuel</h3>
+                        <p id="monthly-revenue">-</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-timeline">
+                    <h2>Activité Récente</h2>
+                    <div id="recent-activity-timeline" class="timeline">
+                        <div class="timeline-loading">Chargement des activités...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Clients Screen -->
+        <div id="clients-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <span id="user-info-clients" class="user-info"></span>
+                    <a href="#" id="logout-btn-clients">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Clients</h1>
+                    <div class="page-actions">
+                        <button id="export-clients-btn" class="btn btn-secondary">Exporter CSV</button>
+                        <button id="add-client-btn" class="btn btn-primary">Ajouter un client</button>
+                    </div>
+                </div>
+                <table id="clients-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>SIRET</th>
+                            <th>Email</th>
+                            <th>Téléphone</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Invoices Screen -->
+        <div id="invoices-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <span id="user-info-invoices" class="user-info"></span>
+                    <a href="#" id="logout-btn-invoices">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Factures</h1>
+                    <div class="page-actions">
+                        <button id="export-invoices-btn" class="btn btn-secondary">Exporter CSV</button>
+                        <button id="add-invoice-btn" class="btn btn-primary">Créer une facture</button>
+                    </div>
+                </div>
+                <table id="invoices-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Numéro</th>
+                            <th>Client</th>
+                            <th>Date</th>
+                            <th>Montant TTC</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Payments Screen -->
+        <div id="payments-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <span id="user-info-payments" class="user-info"></span>
+                    <a href="#" id="logout-btn-payments">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Paiements</h1>
+                    <div class="page-actions">
+                        <button id="export-payments-btn" class="btn btn-secondary">Exporter CSV</button>
+                        <button id="add-payment-btn" class="btn btn-primary">Enregistrer un paiement</button>
+                    </div>
+                </div>
+                <table id="payments-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Facture</th>
+                            <th>Client</th>
+                            <th>Montant</th>
+                            <th>Date</th>
+                            <th>Méthode</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Statistics Screen -->
+        <div id="statistics-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users" id="users-nav-link-statistics" style="display: none;">Utilisateurs</a>
+                    <a href="#" data-screen="audit" id="audit-nav-link-statistics" style="display: none;">Audit</a>
+                    <a href="#" data-screen="settings" id="settings-nav-link-statistics" style="display: none;">Paramètres</a>
+                    <span id="user-info-statistics" class="user-info"></span>
+                    <a href="#" id="logout-btn-statistics">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <h1>Statistiques</h1>
+                <div class="stats-section">
+                    <h2>Chiffre d'Affaires Mensuel</h2>
+                    <div id="monthly-revenue-stats" class="stats-card"></div>
+                </div>
+                <div class="stats-section">
+                    <h2>Top 5 Clients</h2>
+                    <div id="top-clients-stats" class="stats-card"></div>
+                </div>
+                <div class="stats-section">
+                    <h2>Factures Impayées</h2>
+                    <div id="unpaid-invoices-stats" class="stats-card"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Users Screen (Admin only) -->
+        <div id="users-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users">Utilisateurs</a>
+                    <a href="#" data-screen="audit">Audit</a>
+                    <span id="user-info-users" class="user-info"></span>
+                    <a href="#" id="logout-btn-users">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Gestion des Utilisateurs</h1>
+                    <div class="page-actions">
+                        <button id="export-users-btn" class="btn btn-secondary">Exporter CSV</button>
+                        <button id="add-user-btn" class="btn btn-primary">Ajouter un utilisateur</button>
+                    </div>
+                </div>
+                <table id="users-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Prénom</th>
+                            <th>Email</th>
+                            <th>Rôle</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Audit Screen (Admin only) -->
+        <div id="audit-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users">Utilisateurs</a>
+                    <a href="#" data-screen="audit">Audit</a>
+                    <a href="#" data-screen="settings">Paramètres</a>
+                    <span id="user-info-audit" class="user-info"></span>
+                    <a href="#" id="logout-btn-audit">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Journal d'Audit</h1>
+                    <div class="audit-filters">
+                        <select id="audit-filter-action">
+                            <option value="">Toutes les actions</option>
+                            <option value="LOGIN">Connexion</option>
+                            <option value="LOGOUT">Déconnexion</option>
+                            <option value="CREATE_USER">Création utilisateur</option>
+                            <option value="UPDATE_USER">Modification utilisateur</option>
+                            <option value="DELETE_USER">Suppression utilisateur</option>
+                            <option value="CREATE_CLIENT">Création client</option>
+                            <option value="UPDATE_CLIENT">Modification client</option>
+                            <option value="DELETE_CLIENT">Suppression client</option>
+                            <option value="CREATE_INVOICE">Création facture</option>
+                            <option value="UPDATE_INVOICE">Modification facture</option>
+                            <option value="DELETE_INVOICE">Suppression facture</option>
+                            <option value="CREATE_PAYMENT">Création paiement</option>
+                            <option value="VIEW_INVOICE">Consultation facture</option>
+                            <option value="EXPORT_PDF">Export PDF</option>
+                            <option value="VIEW_STATISTICS">Consultation statistiques</option>
+                        </select>
+                        <button id="audit-refresh-btn" class="btn btn-secondary">Actualiser</button>
+                    </div>
+                </div>
+                <table id="audit-table" class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date/Heure</th>
+                            <th>Utilisateur</th>
+                            <th>Action</th>
+                            <th>Entité</th>
+                            <th>Détails</th>
+                            <th>IP</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Screen (Admin only) -->
+        <div id="settings-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users">Utilisateurs</a>
+                    <a href="#" data-screen="audit">Audit</a>
+                    <a href="#" data-screen="settings">Paramètres</a>
+                    <span id="user-info-settings" class="user-info"></span>
+                    <a href="#" id="logout-btn-settings">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Paramètres de l'Application</h1>
+                    <button id="settings-save-btn" class="btn btn-primary">Enregistrer les modifications</button>
+                </div>
+
+                <div id="settings-content">
+                    <div class="settings-loading">Chargement des paramètres...</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Invoice Detail Screen -->
+        <div id="invoice-detail-screen" class="screen">
+            <nav class="navbar">
+                <div class="nav-brand">Consulting Pro</div>
+                <div class="nav-menu">
+                    <a href="#" data-screen="dashboard">Dashboard</a>
+                    <a href="#" data-screen="clients">Clients</a>
+                    <a href="#" data-screen="invoices">Factures</a>
+                    <a href="#" data-screen="payments">Paiements</a>
+                    <a href="#" data-screen="statistics">Statistiques</a>
+                    <a href="#" data-screen="users" id="users-nav-link-detail" style="display: none;">Utilisateurs</a>
+                    <span id="user-info-detail" class="user-info"></span>
+                    <a href="#" id="logout-btn-detail">Déconnexion</a>
+                </div>
+            </nav>
+
+            <div class="container">
+                <div class="page-header">
+                    <h1>Détails de la Facture</h1>
+                    <button class="btn btn-secondary" onclick="showScreen('invoices')">Retour</button>
+                </div>
+                <div id="invoice-detail-content"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="client-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="client-modal-title">Ajouter un client</h2>
+            <form id="client-form">
+                <input type="hidden" id="client-id">
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="client-name" required>
+                </div>
+                <div class="form-group">
+                    <label>SIRET</label>
+                    <input type="text" id="client-siret">
+                </div>
+                <div class="form-group">
+                    <label>Adresse</label>
+                    <textarea id="client-address"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="client-email">
+                </div>
+                <div class="form-group">
+                    <label>Téléphone</label>
+                    <input type="text" id="client-phone">
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="invoice-modal" class="modal">
+        <div class="modal-content large">
+            <span class="close">&times;</span>
+            <h2>Créer une facture</h2>
+            <form id="invoice-form">
+                <div class="form-group">
+                    <label>Client</label>
+                    <select id="invoice-client" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Date d'émission</label>
+                    <input type="date" id="invoice-issue-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Date d'échéance</label>
+                    <input type="date" id="invoice-due-date">
+                </div>
+                <div class="form-group">
+                    <label>Lignes de facture</label>
+                    <div id="invoice-lines">
+                        <div class="invoice-line">
+                            <input type="text" placeholder="Description" class="line-description" required>
+                            <input type="number" placeholder="Quantité" class="line-quantity" step="0.01" required>
+                            <input type="number" placeholder="Prix unitaire" class="line-unit-price" step="0.01" required>
+                            <input type="number" placeholder="TVA %" class="line-vat-rate" value="20" step="0.01">
+                            <button type="button" class="btn btn-danger remove-line">Supprimer</button>
+                        </div>
+                    </div>
+                    <button type="button" id="add-line-btn" class="btn btn-secondary">Ajouter une ligne</button>
+                </div>
+                <div class="invoice-totals">
+                    <p>Total HT: <span id="total-ht">0.00</span> €</p>
+                    <p>Total TVA: <span id="total-vat">0.00</span> €</p>
+                    <p><strong>Total TTC: <span id="total-ttc">0.00</span> €</strong></p>
+                </div>
+                <button type="submit" class="btn btn-primary">Créer la facture</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="payment-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Enregistrer un paiement</h2>
+            <form id="payment-form">
+                <div class="form-group">
+                    <label>Facture</label>
+                    <select id="payment-invoice" required></select>
+                </div>
+                <div class="form-group">
+                    <label>Montant</label>
+                    <input type="number" id="payment-amount" step="0.01" required>
+                </div>
+                <div class="form-group">
+                    <label>Date de paiement</label>
+                    <input type="date" id="payment-date" required>
+                </div>
+                <div class="form-group">
+                    <label>Méthode de paiement</label>
+                    <select id="payment-method">
+                        <option value="Virement">Virement</option>
+                        <option value="Chèque">Chèque</option>
+                        <option value="Carte">Carte</option>
+                        <option value="Espèces">Espèces</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="payment-notes"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="user-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="user-modal-title">Ajouter un utilisateur</h2>
+            <form id="user-form">
+                <input type="hidden" id="user-id">
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <input type="text" id="user-firstname" required>
+                </div>
+                <div class="form-group">
+                    <label>Nom</label>
+                    <input type="text" id="user-lastname" required>
+                </div>
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" id="user-email" required>
+                </div>
+                <div class="form-group">
+                    <label>Mot de passe</label>
+                    <input type="password" id="user-password">
+                    <small style="color: #666;">Laisser vide pour ne pas modifier</small>
+                </div>
+                <div class="form-group">
+                    <label>Rôle</label>
+                    <select id="user-role" required>
+                        <option value="ADMIN">Administrateur</option>
+                        <option value="ACCOUNTANT">Comptable</option>
+                        <option value="COMMERCIAL">Commercial</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn btn-primary">Enregistrer</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/utils.js"></script>
+    <script src="/app.js"></script>
+</body>
+</html>
+
